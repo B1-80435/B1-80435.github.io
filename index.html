@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tanzeel Mansuri — Data Engineer</title>
+  <meta name="description" content="Data Engineer specializing in ETL pipelines, real-time streaming, BigQuery, Spark, and Airflow. Open to full-time and freelance opportunities."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0e14;
+      --bg2: #111620;
+      --bg3: #161c26;
+      --surface: #1a2133;
+      --border: rgba(99,167,255,0.12);
+      --border2: rgba(99,167,255,0.22);
+      --accent: #4fa3f7;
+      --accent2: #38d9b0;
+      --accent3: #f7a24f;
+      --text: #e8eef8;
+      --text2: #8fa3c0;
+      --text3: #5c728a;
+      --font-head: 'Syne', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-mono: 'DM Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(10,14,20,0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px;
+    }
+    .nav-logo {
+      font-family: var(--font-head); font-weight: 800; font-size: 1.1rem;
+      color: var(--accent); text-decoration: none; letter-spacing: -0.02em;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-family: var(--font-mono); font-size: 0.78rem; color: var(--text2);
+      text-decoration: none; letter-spacing: 0.05em; text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta {
+      font-family: var(--font-mono); font-size: 0.78rem; font-weight: 500;
+      color: var(--accent); text-decoration: none;
+      border: 1px solid var(--accent); padding: 0.4rem 1.1rem; border-radius: 4px;
+      letter-spacing: 0.05em; text-transform: uppercase;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-cta:hover { background: var(--accent); color: var(--bg); }
+
+    /* ── SECTION BASE ── */
+    section { padding: 6rem 2rem; max-width: 1000px; margin: 0 auto; }
+    .section-label {
+      font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent2);
+      letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.75rem;
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .section-label::before {
+      content: ''; display: inline-block; width: 24px; height: 1px; background: var(--accent2);
+    }
+    .section-title {
+      font-family: var(--font-head); font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 700; letter-spacing: -0.02em; margin-bottom: 3rem; line-height: 1.2;
+    }
+    .section-divider {
+      width: 100%; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+      max-width: 1000px; margin: 0 auto;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh; padding-top: 60px;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center;
+    }
+    .hero-eyebrow {
+      font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent2);
+      letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1rem;
+    }
+    .hero-name {
+      font-family: var(--font-head);
+      font-size: clamp(2.6rem, 5vw, 4rem);
+      font-weight: 800; line-height: 1.05; letter-spacing: -0.03em;
+      margin-bottom: 0.6rem;
+    }
+    .hero-title { font-size: 1.15rem; color: var(--accent); margin-bottom: 1.5rem; }
+    .hero-desc { color: var(--text2); max-width: 430px; line-height: 1.8; margin-bottom: 2.5rem; }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-block; background: var(--accent); color: var(--bg);
+      font-family: var(--font-mono); font-size: 0.82rem; font-weight: 500;
+      letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none;
+      padding: 0.75rem 1.75rem; border-radius: 4px;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
+    .btn-ghost {
+      display: inline-block; background: transparent; color: var(--text2);
+      font-family: var(--font-mono); font-size: 0.82rem; letter-spacing: 0.06em;
+      text-transform: uppercase; text-decoration: none;
+      padding: 0.75rem 1.75rem; border-radius: 4px; border: 1px solid var(--border2);
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Hero pipeline card */
+    .hero-visual { display: flex; align-items: center; justify-content: center; }
+    .pipeline-card {
+      background: var(--bg2); border: 1px solid var(--border2); border-radius: 12px;
+      padding: 1.75rem; width: 100%; max-width: 380px; font-family: var(--font-mono);
+    }
+    .pipe-title { font-size: 0.7rem; color: var(--text3); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1.2rem; }
+    .pipe-step { display: flex; align-items: flex-start; gap: 1rem; position: relative; }
+    .pipe-step:not(:last-child)::after {
+      content: ''; position: absolute; left: 13px; top: 28px;
+      width: 1px; height: 100%; background: linear-gradient(to bottom, var(--border2), transparent);
+    }
+    .pipe-dot {
+      width: 26px; height: 26px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.65rem; font-weight: 500; flex-shrink: 0; margin-top: 2px;
+    }
+    .pipe-dot.blue { background: rgba(79,163,247,0.15); color: var(--accent); border: 1px solid rgba(79,163,247,0.3); }
+    .pipe-dot.green { background: rgba(56,217,176,0.12); color: var(--accent2); border: 1px solid rgba(56,217,176,0.25); }
+    .pipe-dot.amber { background: rgba(247,162,79,0.12); color: var(--accent3); border: 1px solid rgba(247,162,79,0.25); }
+    .pipe-info { padding-bottom: 1.2rem; }
+    .pipe-name { font-size: 0.82rem; font-weight: 500; color: var(--text); }
+    .pipe-sub { font-size: 0.7rem; color: var(--text3); margin-top: 2px; }
+    .pipe-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .status-bar {
+      display: flex; align-items: center; gap: 0.6rem;
+      margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--border);
+    }
+    .status-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--accent2);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+    .status-text { font-size: 0.7rem; color: var(--text3); }
+
+    /* ── TAGS ── */
+    .tag {
+      font-family: var(--font-mono); font-size: 0.62rem; padding: 2px 8px;
+      border-radius: 3px; letter-spacing: 0.04em;
+    }
+    .tag.blue { background: rgba(79,163,247,0.1); color: var(--accent); border: 1px solid rgba(79,163,247,0.2); }
+    .tag.green { background: rgba(56,217,176,0.1); color: var(--accent2); border: 1px solid rgba(56,217,176,0.2); }
+    .tag.amber { background: rgba(247,162,79,0.1); color: var(--accent3); border: 1px solid rgba(247,162,79,0.2); }
+    .tag.gray { background: rgba(255,255,255,0.04); color: var(--text3); border: 1px solid var(--border); }
+
+    /* ── ABOUT ── */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+    .about-text p { color: var(--text2); line-height: 1.85; margin-bottom: 1rem; }
+    .about-text p strong { color: var(--text); font-weight: 500; }
+    .about-stats {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1px; background: var(--border);
+      border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+    }
+    .stat-box { background: var(--bg2); padding: 1.5rem 1.25rem; }
+    .stat-num {
+      font-family: var(--font-head); font-size: 2rem; font-weight: 800;
+      color: var(--accent); letter-spacing: -0.03em; line-height: 1;
+    }
+    .stat-label { font-size: 0.8rem; color: var(--text3); margin-top: 4px; }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem;
+    }
+    .skill-card {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.5rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .skill-card:hover { border-color: var(--border2); transform: translateY(-2px); }
+    .skill-icon { font-size: 1.1rem; margin-bottom: 0.75rem; }
+    .skill-cat {
+      font-family: var(--font-mono); font-size: 0.68rem; color: var(--accent2);
+      letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem;
+    }
+    .skill-card h3 {
+      font-family: var(--font-head); font-size: 0.95rem; font-weight: 700;
+      color: var(--text); margin-bottom: 0.75rem;
+    }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    /* ── EXPERIENCE ── */
+    .timeline { margin-top: 1rem; }
+    .timeline-item {
+      display: grid; grid-template-columns: 170px 1fr;
+      gap: 2rem; padding-bottom: 3rem; position: relative;
+    }
+    .timeline-item:not(:last-child)::after {
+      content: ''; position: absolute; left: 169px; top: 8px; bottom: 0;
+      width: 1px; background: var(--border);
+    }
+    .tl-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--accent); border: 2px solid var(--bg);
+      position: absolute; left: 165px; top: 5px;
+      box-shadow: 0 0 0 4px rgba(79,163,247,0.1);
+    }
+    .tl-date {
+      font-family: var(--font-mono); font-size: 0.7rem; color: var(--text3);
+      line-height: 1.6; padding-top: 4px; text-align: right; padding-right: 1.5rem;
+    }
+    .tl-company { font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent); letter-spacing: 0.08em; margin-bottom: 4px; }
+    .tl-role { font-family: var(--font-head); font-size: 1.1rem; font-weight: 700; color: var(--text); margin-bottom: 0.75rem; }
+    .tl-location { font-size: 0.78rem; color: var(--text3); margin-bottom: 0.75rem; }
+    .tl-bullets { list-style: none; margin-bottom: 1rem; }
+    .tl-bullets li {
+      font-size: 0.9rem; color: var(--text2); line-height: 1.75;
+      padding-left: 1.2rem; position: relative; margin-bottom: 0.3rem;
+    }
+    .tl-bullets li::before {
+      content: '›'; position: absolute; left: 0; color: var(--accent2); font-weight: 700;
+    }
+    .tl-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    /* ── PROJECTS ── */
+    .projects-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem;
+    }
+    .project-card {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.75rem;
+      display: flex; flex-direction: column;
+      position: relative; overflow: hidden;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .project-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      opacity: 0; transition: opacity 0.2s;
+    }
+    .project-card:hover { border-color: var(--border2); transform: translateY(-3px); }
+    .project-card:hover::before { opacity: 1; }
+    .project-type {
+      font-family: var(--font-mono); font-size: 0.66rem; color: var(--accent3);
+      letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.75rem;
+    }
+    .project-card h3 {
+      font-family: var(--font-head); font-size: 1.05rem; font-weight: 700;
+      color: var(--text); margin-bottom: 0.75rem;
+    }
+    .project-desc { font-size: 0.87rem; color: var(--text2); line-height: 1.75; flex: 1; margin-bottom: 1.25rem; }
+    .project-footer { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 0.75rem; }
+    .project-link {
+      font-family: var(--font-mono); font-size: 0.72rem;
+      color: var(--accent); text-decoration: none; white-space: nowrap;
+      transition: color 0.2s;
+    }
+    .project-link:hover { color: var(--text); }
+
+    /* ── CONTACT ── */
+    .contact-inner {
+      background: var(--bg2); border: 1px solid var(--border2);
+      border-radius: 16px; padding: 3.5rem; text-align: center;
+    }
+    .contact-inner h2 {
+      font-family: var(--font-head); font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 800; letter-spacing: -0.03em; margin-bottom: 1rem;
+    }
+    .contact-inner p { color: var(--text2); max-width: 480px; margin: 0 auto 2.5rem; }
+    .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+    .contact-link {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-family: var(--font-mono); font-size: 0.78rem; color: var(--text2);
+      text-decoration: none; padding: 0.6rem 1.25rem;
+      border: 1px solid var(--border); border-radius: 6px; letter-spacing: 0.04em;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .contact-link:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center; padding: 2rem;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono); font-size: 0.7rem; color: var(--text3);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 700px) {
+      .hero-grid, .about-grid { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .timeline-item { grid-template-columns: 1fr; }
+      .timeline-item::after, .tl-dot { display: none; }
+      .tl-date { text-align: left; padding-right: 0; }
+      .nav-links { display: none; }
+      .contact-inner { padding: 2rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a href="#hero" class="nav-logo">TM</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+  </ul>
+  <a href="mailto:tanzeel1705@gmail.com" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-grid">
+    <div>
+      <p class="hero-eyebrow">Data Engineer</p>
+      <h1 class="hero-name">Tanzeel Shaukat Mansuri</h1>
+      <p class="hero-title">Building pipelines that power decisions.</p>
+      <p class="hero-desc">
+        I design and build scalable data infrastructure — ETL pipelines, real-time streaming systems, and analytics-ready warehouses. Delivered 200+ hours/month in automation with 99%+ data availability.
+      </p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn-primary">View Projects</a>
+        <a href="https://drive.google.com/file/d/1bz6nKwUQ4rXgvxv-YUOxpLL82Nea9q-B/view?usp=drive_link" target="_blank" class="btn-ghost">Download Resume</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="pipeline-card">
+        <p class="pipe-title">// tanzeel_pipeline.py</p>
+        <div>
+          <div class="pipe-step">
+            <div class="pipe-dot blue">01</div>
+            <div class="pipe-info">
+              <p class="pipe-name">Ingest</p>
+              <p class="pipe-sub">Kafka · Google Apps Script</p>
+              <div class="pipe-tags">
+                <span class="tag blue">Kafka</span>
+                <span class="tag blue">Python</span>
+              </div>
+            </div>
+          </div>
+          <div class="pipe-step">
+            <div class="pipe-dot green">02</div>
+            <div class="pipe-info">
+              <p class="pipe-name">Transform</p>
+              <p class="pipe-sub">PySpark · dbt · Airflow DAGs</p>
+              <div class="pipe-tags">
+                <span class="tag green">PySpark</span>
+                <span class="tag green">dbt</span>
+                <span class="tag green">Airflow</span>
+              </div>
+            </div>
+          </div>
+          <div class="pipe-step">
+            <div class="pipe-dot amber">03</div>
+            <div class="pipe-info">
+              <p class="pipe-name">Serve</p>
+              <p class="pipe-sub">BigQuery · Looker · Power BI</p>
+              <div class="pipe-tags">
+                <span class="tag amber">BigQuery</span>
+                <span class="tag amber">Looker</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="status-bar">
+          <div class="status-dot"></div>
+          <span class="status-text">Open to full-time &amp; freelance opportunities</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <p class="section-label">About Me</p>
+  <div class="about-grid">
+    <div class="about-text">
+      <h2 class="section-title" style="margin-bottom:1.5rem;">Who I am</h2>
+      <p>
+        I'm a <strong>Data Engineer based in Bengaluru</strong>, with a Post Graduate Diploma in Big Data Analytics from CDAC Pune and a B.E. in Computer Engineering. I turn raw, chaotic data into clean, reliable infrastructure that teams can actually build on.
+      </p>
+      <p>
+        At <strong>The Hashmi Group</strong>, I built and optimised ETL pipelines that process 1M+ records, saved 15+ hours/week through ingestion automation, and maintained 99%+ data accuracy across BigQuery warehouses. Earlier at <strong>Myntra</strong>, I drove a 12% revenue uplift through data-backed segmentation and built Power BI dashboards used by 10+ stakeholders.
+      </p>
+      <p>
+        Outside of work, I enjoy building personal data projects — from real-time streaming pipelines to sports analytics with Spark and Databricks. I'm equally comfortable writing a dbt model, debugging a broken Airflow DAG, or optimising a slow SQL query.
+      </p>
+      <p style="margin-top:1.5rem;">
+        <a href="https://drive.google.com/file/d/1bz6nKwUQ4rXgvxv-YUOxpLL82Nea9q-B/view?usp=drive_link" target="_blank" style="color:var(--accent); text-decoration:none; font-family:var(--font-mono); font-size:0.82rem; border-bottom:1px solid rgba(79,163,247,0.3); padding-bottom:2px;">
+          View full resume →
+        </a>
+      </p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-box">
+        <p class="stat-num">2+</p>
+        <p class="stat-label">Years of experience</p>
+      </div>
+      <div class="stat-box">
+        <p class="stat-num">4+</p>
+        <p class="stat-label">Data projects shipped</p>
+      </div>
+      <div class="stat-box">
+        <p class="stat-num">1M+</p>
+        <p class="stat-label">Records processed daily</p>
+      </div>
+      <div class="stat-box">
+        <p class="stat-num">99%+</p>
+        <p class="stat-label">Data availability SLA</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ── SKILLS ── -->
+<section id="skills">
+  <p class="section-label">Skills</p>
+  <h2 class="section-title">Technical Toolkit</h2>
+  <div class="skills-grid">
+
+    <div class="skill-card">
+      <div class="skill-icon">⚡</div>
+      <p class="skill-cat">ETL & Orchestration</p>
+      <h3>Pipeline Engineering</h3>
+      <div class="skill-list">
+        <span class="tag blue">Apache Airflow</span>
+        <span class="tag blue">PySpark</span>
+        <span class="tag blue">Kafka</span>
+        <span class="tag blue">dbt</span>
+        <span class="tag blue">Spark Streaming</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon">☁️</div>
+      <p class="skill-cat">Cloud & Warehousing</p>
+      <h3>Data Storage</h3>
+      <div class="skill-list">
+        <span class="tag green">BigQuery</span>
+        <span class="tag green">AWS S3</span>
+        <span class="tag green">Hadoop</span>
+        <span class="tag green">Databricks</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon">🗄️</div>
+      <p class="skill-cat">Databases</p>
+      <h3>SQL & Storage</h3>
+      <div class="skill-list">
+        <span class="tag amber">PostgreSQL</span>
+        <span class="tag amber">MySQL</span>
+        <span class="tag amber">CTEs</span>
+        <span class="tag amber">Window Functions</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon">💻</div>
+      <p class="skill-cat">Languages</p>
+      <h3>Programming</h3>
+      <div class="skill-list">
+        <span class="tag gray">Python</span>
+        <span class="tag gray">SQL</span>
+        <span class="tag gray">Pandas</span>
+        <span class="tag gray">NumPy</span>
+        <span class="tag gray">FastAPI</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon">📊</div>
+      <p class="skill-cat">Visualisation</p>
+      <h3>Dashboards & BI</h3>
+      <div class="skill-list">
+        <span class="tag blue">Looker</span>
+        <span class="tag blue">Power BI</span>
+        <span class="tag blue">Tableau</span>
+        <span class="tag blue">Superset</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon">🛠️</div>
+      <p class="skill-cat">Systems & DevOps</p>
+      <h3>Infrastructure</h3>
+      <div class="skill-list">
+        <span class="tag gray">Docker</span>
+        <span class="tag gray">Linux</span>
+        <span class="tag gray">GCP</span>
+        <span class="tag gray">Google Apps Script</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ── EXPERIENCE ── -->
+<section id="experience">
+  <p class="section-label">Experience</p>
+  <h2 class="section-title">Work History</h2>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="tl-date">Mar 2025<br>— Feb 2026</div>
+      <div class="tl-dot"></div>
+      <div>
+        <p class="tl-company">The Hashmi Group</p>
+        <p class="tl-role">Data Engineer</p>
+        <p class="tl-location">Remote, India</p>
+        <ul class="tl-bullets">
+          <li>Wrote, scheduled, and optimised SQL queries in BigQuery, improving reporting efficiency by 25%.</li>
+          <li>Designed and maintained scalable ETL pipelines transforming 1M+ records into structured warehouse tables.</li>
+          <li>Built reusable transformations using CTEs, joins, aggregations, and window functions for analytics reporting.</li>
+          <li>Maintained and enhanced Looker dashboards, adding 5+ new metrics and supporting tables for business insights.</li>
+          <li>Debugged upstream–downstream pipeline issues, ensuring 99%+ data accuracy and availability.</li>
+          <li>Automated external data ingestion with Google Apps Script, saving 15+ hours/week.</li>
+        </ul>
+        <div class="tl-tags">
+          <span class="tag blue">BigQuery</span>
+          <span class="tag blue">SQL</span>
+          <span class="tag blue">ETL</span>
+          <span class="tag green">Looker</span>
+          <span class="tag gray">Google Apps Script</span>
+          <span class="tag gray">Python</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="tl-date">Jul 2024<br>— Jan 2025</div>
+      <div class="tl-dot"></div>
+      <div>
+        <p class="tl-company">Myntra Designs Pvt. Ltd.</p>
+        <p class="tl-role">Data Analyst Intern</p>
+        <p class="tl-location">Bengaluru, India</p>
+        <ul class="tl-bullets">
+          <li>Improved marketing efficiency by 25% and customer engagement by 30% via Gen-Z user profiling and segmentation.</li>
+          <li>Built an interactive Power BI scorecard reducing reporting effort by 30%, enabling real-time insights for 10+ stakeholders.</li>
+          <li>Analysed top-performing styles, driving a 12% revenue uplift and reducing stock shortages by 15%.</li>
+          <li>Conducted dormant user analysis and designed reactivation campaigns that boosted engagement by 22%.</li>
+        </ul>
+        <div class="tl-tags">
+          <span class="tag blue">Power BI</span>
+          <span class="tag blue">SQL</span>
+          <span class="tag green">Python</span>
+          <span class="tag amber">Data Analysis</span>
+          <span class="tag gray">Segmentation</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ── PROJECTS ── -->
+<section id="projects">
+  <p class="section-label">Projects</p>
+  <h2 class="section-title">Selected Work</h2>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <p class="project-type">Real-Time Streaming</p>
+      <h3>Real-Time User Behaviour Pipeline</h3>
+      <p class="project-desc">
+        Architected an end-to-end streaming pipeline ingesting 11,500+ e-commerce events. Built ETL workflows, dbt transformations, and a recommendation system orchestrated with Airflow — delivering product suggestions in near real-time.
+      </p>
+      <div class="project-footer">
+        <div class="tl-tags">
+          <span class="tag blue">Kafka</span>
+          <span class="tag blue">Spark Streaming</span>
+          <span class="tag green">dbt</span>
+          <span class="tag amber">FastAPI</span>
+          <span class="tag gray">Superset</span>
+        </div>
+        <a href="https://github.com/B1-80435/behaviour-pipeline" target="_blank" class="project-link">GitHub →</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <p class="project-type">Sports Analytics</p>
+      <h3>IPL Data Pipeline</h3>
+      <p class="project-desc">
+        Processed 500K+ IPL match records using Spark SQL on Databricks and AWS S3. Optimised analytical queries by 40% and built Tableau dashboards revealing player performance trends and match outcome patterns.
+      </p>
+      <div class="project-footer">
+        <div class="tl-tags">
+          <span class="tag blue">Spark</span>
+          <span class="tag green">Databricks</span>
+          <span class="tag amber">AWS S3</span>
+          <span class="tag gray">Tableau</span>
+        </div>
+        <a href="https://github.com/B1-80435/data_engineering_projects/tree/master/DE_IPL" target="_blank" class="project-link">GitHub →</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <p class="project-type">Automated ETL</p>
+      <h3>Crypto Price Pipeline</h3>
+      <p class="project-desc">
+        Automated an end-to-end ETL process using Airflow to fetch, validate, and load live cryptocurrency datasets into PostgreSQL and CSV archives. Fully containerised with Docker for portable deployment.
+      </p>
+      <div class="project-footer">
+        <div class="tl-tags">
+          <span class="tag blue">Airflow</span>
+          <span class="tag amber">PostgreSQL</span>
+          <span class="tag gray">Docker</span>
+          <span class="tag gray">Python</span>
+        </div>
+        <a href="https://github.com/B1-80435/data_engineering_projects/tree/master/crypto-airflow-pipeline" target="_blank" class="project-link">GitHub →</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <p class="project-type">Cloud Analytics</p>
+      <h3>Uber NYC BigQuery Pipeline</h3>
+      <p class="project-desc">
+        Engineered ingestion of 1M+ NYC ride records into Google BigQuery. Automated transformations and built trip analytics dashboards — uncovering peak demand zones, fare trends, and driver efficiency metrics.
+      </p>
+      <div class="project-footer">
+        <div class="tl-tags">
+          <span class="tag green">BigQuery</span>
+          <span class="tag green">GCP</span>
+          <span class="tag gray">SQL</span>
+          <span class="tag gray">Jupyter</span>
+        </div>
+        <a href="https://github.com/B1-80435/data_engineering_projects/tree/master/DE%20Project" target="_blank" class="project-link">GitHub →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="contact-inner">
+    <h2>Let's work together.</h2>
+    <p>
+      Open to full-time Data Engineer roles, freelance pipeline projects, and consulting. Have messy data that needs taming? Let's talk.
+    </p>
+    <div class="contact-links">
+      <a href="mailto:tanzeel1705@gmail.com" class="contact-link">✉ tanzeel1705@gmail.com</a>
+      <a href="https://www.linkedin.com/in/tanzeel-mansuri" target="_blank" class="contact-link">in LinkedIn</a>
+      <a href="https://github.com/B1-80435" target="_blank" class="contact-link">⌥ GitHub</a>
+      <a href="tel:+919309864965" class="contact-link">✆ +91 93098 64965</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Built with HTML &amp; CSS · Hosted free on GitHub Pages · © 2025 Tanzeel Mansuri</p>
+</footer>
+
+</body>
+</html>
